@@ -1786,7 +1786,7 @@ fileprivate extension PythonFunction {
         let function = Unmanaged<PyFunction>.fromOpaque(funcPointer).takeUnretainedValue()
 
         do {
-            let argumentsAsTuple = PythonObject(consuming: argumentsPointer)
+            let argumentsAsTuple = PythonObject(argumentsPointer)
             return try function(argumentsAsTuple).ownedPyObject
         } catch {
             PythonFunction.setPythonError(swiftError: error)
@@ -1805,10 +1805,10 @@ fileprivate extension PythonFunction {
         let function = Unmanaged<PyFunction>.fromOpaque(funcPointer).takeUnretainedValue()
 
         do {
-            let argumentsAsTuple = PythonObject(consuming: argumentsPointer)
+            let argumentsAsTuple = PythonObject(argumentsPointer)
             var keywordArgumentsAsDictionary: PythonObject
             if let keywordArgumentsPointer = keywordArgumentsPointer {
-                keywordArgumentsAsDictionary = PythonObject(consuming: keywordArgumentsPointer)
+                keywordArgumentsAsDictionary = PythonObject(keywordArgumentsPointer)
             } else {
                 keywordArgumentsAsDictionary = [:]
             }
